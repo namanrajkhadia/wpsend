@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and databases
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# WhatsApp session data (contains login credentials)
+whatsapp_profile/
+whatsapp_profile_*/
+whatsapp_session_fresh/
+PyWhatKit_DB.txt
+
+# Excel files with sensitive data
+account_managers.xlsx
+~$*.xlsx
+*.xls
+*.xlsx
+!account_managers_template.xlsx
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Batch files (user-specific)
+*.bat
+
+# Screenshots and debug files
+*.png
+*.jpg
+*.jpeg
+error_screenshot_*
