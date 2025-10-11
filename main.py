@@ -83,6 +83,16 @@ class ASINPriceTracker:
         else:
             print("Failed to send test message")
 
+    def test_whatsapp_group(self, group_name):
+        """Test WhatsApp group messaging functionality"""
+        print(f"Testing WhatsApp group functionality with group: {group_name}")
+        test_message = f"Test message from ASIN Price Tracker - Group Test\nSent at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
+        success = self.whatsapp_sender.send_test_message(group_name, test_message, is_group=True)
+        if success:
+            print("Test message sent successfully to group")
+        else:
+            print("Failed to send test message to group")
+
     def monitor_continuous(self):
         """Continuously monitor for new files"""
         print("Starting continuous monitoring mode...")
@@ -102,20 +112,34 @@ def setup_account_manager_template():
     import pandas as pd
 
     template_data = {
-        'ASIN': ['B09ABC123', 'B09DEF456', 'B09GHI789'],
-        'Account_Manager': ['John Doe', 'Jane Smith', 'Mike Johnson'],
-        'Phone_Number': ['+919876543210', '+919876543211', '+919876543212']
+        'ASIN': ['B09ABC123', 'B09DEF456', 'B09GHI789', 'B09JKL012'],
+        'Brand': ['Zlade', 'Zlade', 'Sony', 'Samsung'],
+        'Account_Manager': ['John Doe', 'Jane Smith', 'Mike Johnson', 'Sarah Lee'],
+        'Phone_Number': ['+919876543210', '+919876543210', '+919876543211', '+919876543212'],
+        'Group_Keywords': ['Zlade VIP', 'Zlade Team A', 'Sony Alerts', '']  # 2-3 words to identify group
     }
 
     template_df = pd.DataFrame(template_data)
     template_df.to_excel('account_managers_template.xlsx', index=False)
     print("Created account_managers_template.xlsx - please fill with your data")
+    print("\nTemplate includes:")
+    print("  • ASIN: Product ASIN code")
+    print("  • Brand: Product brand (REQUIRED - used in message template)")
+    print("  • Account_Manager: Manager name (for reference)")
+    print("  • Phone_Number: Manager's phone number (fallback if group not found)")
+    print("  • Group_Keywords: 2-3 words to search/identify WhatsApp group")
+    print("\nHow Group_Keywords works:")
+    print("  - Leave empty: Send to Phone_Number")
+    print("  - Fill with keywords: System searches WhatsApp for matching group")
+    print("  - Example: 'Zlade VIP' will search for group containing these words")
+    print("\nNote: Multiple ASINs with same Brand+Group_Keywords will be grouped in one message")
 
 def main():
     parser = argparse.ArgumentParser(description='ASIN Price Tracker')
-    parser.add_argument('--mode', choices=['once', 'monitor', 'test', 'setup'], default='once',
-                        help='Run mode: once (default), monitor, test, or setup')
+    parser.add_argument('--mode', choices=['once', 'monitor', 'test', 'test-group', 'setup'], default='once',
+                        help='Run mode: once (default), monitor, test, test-group, or setup')
     parser.add_argument('--phone', type=str, help='Phone number for test mode')
+    parser.add_argument('--group', type=str, help='Group name for test-group mode')
 
     args = parser.parse_args()
 
@@ -132,6 +156,13 @@ def main():
         else:
             phone = args.phone
         tracker.test_whatsapp(phone)
+
+    elif args.mode == 'test-group':
+        if not args.group:
+            group = input("Enter WhatsApp group name: ")
+        else:
+            group = args.group
+        tracker.test_whatsapp_group(group)
 
     elif args.mode == 'monitor':
         tracker.monitor_continuous()

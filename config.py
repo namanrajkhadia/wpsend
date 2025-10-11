@@ -11,6 +11,11 @@ USE_HEADLESS_WHATSAPP = False  # Set to True to use headless browser (runs in ba
 USE_SMART_WHATSAPP = False     # Set to True to use smart hybrid approach (session persistence + reliable sending)
 USE_FINAL_WHATSAPP = True      # Set to True to use final solution (session browser + manual control)
 AUTO_CLOSE_WHATSAPP_TAB = False  # Set to True to auto-close WhatsApp tab after sending, False to leave it open
+
+# Group messaging settings
+# Note: Group messaging is now controlled via Group_Keywords column in Excel file
+# Leave Group_Keywords empty in Excel to send to Phone_Number
+# Fill Group_Keywords with 2-3 words to search for WhatsApp group
 MESSAGE_TEMPLATE = """
 ASIN Price Alert
 
